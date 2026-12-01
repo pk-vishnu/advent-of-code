@@ -21,7 +21,13 @@ public class Day1 {
 
     map.forEach((num, count) -> {
       pq.add(new Pair(num, count));
+      if (pq.size() > 3) {
+        pq.poll();
+      }
       pq_2.add(new Pair(num, count));
+      if (pq_2.size() > 3) {
+        pq_2.poll();
+      }
     });
 
     int res = 1;

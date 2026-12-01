@@ -10,6 +10,8 @@ public class Day1 {
     Map<Integer, Integer> map = new HashMap<>();
     PriorityQueue<Pair> pq = new PriorityQueue<>((p1, p2) -> p2.count - p1.count);
 
+    PriorityQueue<Pair> pq_2 = new PriorityQueue<>((p1, p2) -> p1.count - p2.count);
+
     while (fileReader.hasNextLine()) {
       String in = fileReader.nextLine();
       int num = Integer.parseInt(in);
@@ -19,15 +21,20 @@ public class Day1 {
 
     map.forEach((num, count) -> {
       pq.add(new Pair(num, count));
+      pq_2.add(new Pair(num, count));
     });
 
     int res = 1;
+    int res_2 = 1;
     for (int i = 0; i < 3; i++) {
       Pair entry = pq.poll();
+      Pair entry_2 = pq_2.poll();
       res *= entry.num();
+      res_2 *= entry_2.num();
     }
 
     System.out.println(res);
+    System.out.println(res_2);
   }
 
   public record Pair(int num, int count) {
